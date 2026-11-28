@@ -14,7 +14,6 @@ jobs:
     env:
       SOURCE_DATE_EPOCH: "1700000000"
       CARGO_INCREMENTAL: "0"
-      RUSTFLAGS: --remap-path-prefix=${{ github.workspace }}=.
     steps:
       - uses: actions/checkout@v4
 
@@ -61,7 +60,8 @@ jobs:
         run: |
           set -euo pipefail
           cargo clean --target-dir target/repro-a
-          cargo build --release --locked --target-dir target/repro-a \
+          RUSTFLAGS="--remap-path-prefix=${{ github.workspace }}=. " \
+            cargo build --release --locked --target-dir target/repro-a \
             -p veyl-crypto-core -p veyl-relay-server
           core_a="$(find target/repro-a/release -maxdepth 2 -type f -name 'libveyl_crypto_core*.rlib' -print -quit)"
           test -n "$core_a"
@@ -69,7 +69,8 @@ jobs:
           relay_hash_a="$(sha256sum target/repro-a/release/veyl-relay-server | cut -d' ' -f1)"
 
           cargo clean --target-dir target/repro-b
-          cargo build --release --locked --target-dir target/repro-b \
+          RUSTFLAGS="--remap-path-prefix=${{ github.workspace }}=. " \
+            cargo build --release --locked --target-dir target/repro-b \
             -p veyl-crypto-core -p veyl-relay-server
           core_b="$(find target/repro-b/release -maxdepth 2 -type f -name 'libveyl_crypto_core*.rlib' -print -quit)"
           test -n "$core_b"
