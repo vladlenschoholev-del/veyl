@@ -84,6 +84,7 @@ jobs:
           relay_hash_b="$(sha256sum target/repro-b/release/veyl-relay-server | cut -d' ' -f1)"
 
           printf 'crypto-core SHA-256: %s\nrelay-server SHA-256: %s\n' "$core_hash_a" "$relay_hash_a"
+          printf 'crypto-core SHA-256 build B: %s\nrelay-server SHA-256 build B: %s\n' "$core_hash_b" "$relay_hash_b"
           test "$core_hash_a" = "$core_hash_b"
           test "$relay_hash_a" = "$relay_hash_b"
 
