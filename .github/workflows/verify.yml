@@ -63,7 +63,10 @@ jobs:
           RUSTFLAGS="--remap-path-prefix=${{ github.workspace }}=. " \
             cargo build --release --locked --target-dir target/repro-a \
             -p veyl-crypto-core -p veyl-relay-server
-          core_a="$(find target/repro-a/release -maxdepth 2 -type f -name 'libveyl_crypto_core*.rlib' -print -quit)"
+          core_a="target/repro-a/release/libveyl_crypto_core.rlib"
+          if [[ ! -f "$core_a" ]]; then
+            core_a="$(find target/repro-a/release -maxdepth 2 -type f -name 'libveyl_crypto_core*.rlib' -print -quit)"
+          fi
           test -n "$core_a"
           core_hash_a="$(sha256sum "$core_a" | cut -d' ' -f1)"
           relay_hash_a="$(sha256sum target/repro-a/release/veyl-relay-server | cut -d' ' -f1)"
@@ -72,7 +75,10 @@ jobs:
           RUSTFLAGS="--remap-path-prefix=${{ github.workspace }}=. " \
             cargo build --release --locked --target-dir target/repro-b \
             -p veyl-crypto-core -p veyl-relay-server
-          core_b="$(find target/repro-b/release -maxdepth 2 -type f -name 'libveyl_crypto_core*.rlib' -print -quit)"
+          core_b="target/repro-b/release/libveyl_crypto_core.rlib"
+          if [[ ! -f "$core_b" ]]; then
+            core_b="$(find target/repro-b/release -maxdepth 2 -type f -name 'libveyl_crypto_core*.rlib' -print -quit)"
+          fi
           test -n "$core_b"
           core_hash_b="$(sha256sum "$core_b" | cut -d' ' -f1)"
           relay_hash_b="$(sha256sum target/repro-b/release/veyl-relay-server | cut -d' ' -f1)"

@@ -61,7 +61,8 @@ verify_all() {
   cargo clean --target-dir target/ustoy-repro-a >/dev/null 2>&1 || true
   if RUSTFLAGS="--remap-path-prefix=$ROOT=. " cargo build --release --locked --target-dir target/ustoy-repro-a \
     -p veyl-crypto-core -p veyl-relay-server; then
-    core_a="$(find target/ustoy-repro-a/release -maxdepth 2 -type f -name 'libveyl_crypto_core*.rlib' -print -quit)"
+    core_a="target/ustoy-repro-a/release/libveyl_crypto_core.rlib"
+    [[ -f "$core_a" ]] || core_a="$(find target/ustoy-repro-a/release -maxdepth 2 -type f -name 'libveyl_crypto_core*.rlib' -print -quit)"
     if [[ -n "$core_a" ]]; then
       core_a="$(sha256sum "$core_a" | cut -d' ' -f1)"
       relay_a="$(sha256sum target/ustoy-repro-a/release/veyl-relay-server | cut -d' ' -f1)"
@@ -78,7 +79,8 @@ verify_all() {
   cargo clean --target-dir target/ustoy-repro-b >/dev/null 2>&1 || true
   if RUSTFLAGS="--remap-path-prefix=$ROOT=. " cargo build --release --locked --target-dir target/ustoy-repro-b \
     -p veyl-crypto-core -p veyl-relay-server; then
-    core_b="$(find target/ustoy-repro-b/release -maxdepth 2 -type f -name 'libveyl_crypto_core*.rlib' -print -quit)"
+    core_b="target/ustoy-repro-b/release/libveyl_crypto_core.rlib"
+    [[ -f "$core_b" ]] || core_b="$(find target/ustoy-repro-b/release -maxdepth 2 -type f -name 'libveyl_crypto_core*.rlib' -print -quit)"
     if [[ -n "$core_b" ]]; then
       core_b="$(sha256sum "$core_b" | cut -d' ' -f1)"
       relay_b="$(sha256sum target/ustoy-repro-b/release/veyl-relay-server | cut -d' ' -f1)"
