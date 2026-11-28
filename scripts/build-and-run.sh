@@ -5,7 +5,6 @@ ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-1700000000}"
 export CARGO_INCREMENTAL=0
-export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$ROOT=. --cfg getrandom_backend=\"wasm_js\""
 
 build_wasm() {
   command -v wasm-pack >/dev/null 2>&1 || {
